@@ -1,0 +1,24 @@
+#!/bin/sh /etc/rc.common
+# Multicast Relay Service
+
+START=99
+STOP=10
+USE_PROCD=1
+
+SCRIPT="/usr/bin/multicast-relay.py"
+
+start_service() {
+    procd_open_instance
+    procd_set_param command python3 $SCRIPT \
+        --interfaces br-iot br-lan \
+        --noQueryInterfaces br-iot \
+        --ssdpUnicastAddr 192.168.10.1 \
+        --masquerade br-iot \
+	      --noAdvertiseInterfaces br-iot \
+        --verbose \
+        --foreground
+    procd_set_param stdout 1
+    procd_set_param stderr 1
+    procd_set_param respawn
+    procd_close_instance
+}

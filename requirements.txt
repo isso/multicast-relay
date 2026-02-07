@@ -1,0 +1,3 @@
+# Optional dependencies (multicast-relay has built-in fallbacks)
+netifaces
+pycryptodome
