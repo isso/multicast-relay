@@ -1,0 +1,7 @@
+# Restart multicast-relay when the LAN or IoT interface comes up, so it never
+# keeps listening on a bridge that was rebuilt at boot or by a Wi-Fi restart
+[ "$ACTION" = ifup ] || exit 0
+case "$INTERFACE" in iot|lan) ;; *) exit 0 ;; esac
+/etc/init.d/multicast-relay enabled || exit 0
+logger -t multicast-relay "restarting because $INTERFACE came up"
+/etc/init.d/multicast-relay restart

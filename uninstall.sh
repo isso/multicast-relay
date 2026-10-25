@@ -7,5 +7,6 @@ set -e
 
 rm -f /usr/bin/multicast-relay.py
 rm -f /etc/init.d/multicast-relay
+rm -f /etc/hotplug.d/iface/99-multicast-relay
 
 echo "multicast-relay uninstalled."

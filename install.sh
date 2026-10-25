@@ -11,6 +11,8 @@ chmod +x /usr/bin/multicast-relay.py
 cp "$SCRIPT_DIR/service" /etc/init.d/multicast-relay
 chmod +x /etc/init.d/multicast-relay
 
+cp "$SCRIPT_DIR/hotplug" /etc/hotplug.d/iface/99-multicast-relay
+
 /etc/init.d/multicast-relay enable
 /etc/init.d/multicast-relay start
 
